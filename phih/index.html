@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Public Health Intelligence Hub</title>
+<meta name="claude:search" content="Frontend prototype of a Minnesota-first public health information site. Shows infectious disease snapshot cards, a disease explorer, an RSV example page with household impact and action tips, and placeholders for future Power BI reports. All statistics are placeholders.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Source+Serif+4:wght@600;700&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header id="top"><div class="wrap bar">
+  <a class="brand" href="#home"><span class="logo"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><span>Public Health<br>Intelligence Hub</span></a>
+  <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"></nav>
+  <div class="right">
+    <input class="search" id="q" type="search" placeholder="Search illnesses" aria-label="Search illnesses">
+    <span class="chip">Minnesota</span>
+    <span class="chip" title="No data sources are connected yet">Sources: not yet connected</span>
+  </div>
+</div></header>
+<main id="app" tabindex="-1"></main>
+<footer><div class="wrap">This is a prototype. Statistics are placeholders and are not real data. The Hub shares general education and is not medical advice. If someone is seriously ill, contact a healthcare provider or call 911.</div></footer>
+
+<script src="js/data.js"></script>
+<script src="js/components.js"></script>
+<script src="js/views.js"></script>
+<script src="js/router.js"></script>
+</body>
+</html>
