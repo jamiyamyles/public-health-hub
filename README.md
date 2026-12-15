@@ -19,14 +19,14 @@ A public health dashboard and community resource focused on the **Twin Cities me
 
 ## Planned sections
 
-| Section | MVP priority | Owner |
-|---|---|---|
-| Public Health Snapshot (current activity, trends, last updated) | Essential | Data / UI |
-| Disease Statistics & Trends (COVID-19, influenza, RSV, norovirus, others) | Essential | Data / UI |
-| Illness Information Center (what it is, spread, symptoms, risk, when to seek care) | Essential | Content |
-| Community Actions & Planning (three action tips, prevention resources) | Essential | Content / UI |
-| Family & Household Preparedness | Basic version | Content |
-| Sources, Research & Updates (reporting periods, retrieval dates, limitations) | Essential | Content / Data |
+| Section                                                                            | MVP priority  | Owner          |
+| ---------------------------------------------------------------------------------- | ------------- | -------------- |
+| Public Health Snapshot (current activity, trends, last updated)                    | Essential     | Data / UI      |
+| Disease Statistics & Trends (COVID-19, influenza, RSV, norovirus, others)          | Essential     | Data / UI      |
+| Illness Information Center (what it is, spread, symptoms, risk, when to seek care) | Essential     | Content        |
+| Community Actions & Planning (three action tips, prevention resources)             | Essential     | Content / UI   |
+| Family & Household Preparedness                                                    | Basic version | Content        |
+| Sources, Research & Updates (reporting periods, retrieval dates, limitations)      | Essential     | Content / Data |
 
 Not every illness has the same data availability or geographic detail. Where state-level data is missing, the Hub should say so rather than imply coverage.
 
@@ -36,6 +36,7 @@ Not every illness has the same data availability or geographic detail. Where sta
 CDC open data (data.cdc.gov)     MDH CSV downloads / wastewater data
             \                      /
              v                    v
+     ├── frontend/         # Website pages, styles, and scripts
      ingestion/ scripts  (Python, scheduled with cron on Linux)
                     |
                     v
@@ -145,13 +146,13 @@ If the database is hosted in the cloud, work with the security owner on how Powe
 
 ## Data sources
 
-| Source | Status | Notes |
-|---|---|---|
-| CDC open data (data.cdc.gov) via Socrata API | In progress | National and state context; dataset(s) to be chosen per illness. Check whether CDC's National Wastewater Surveillance System data includes the Minnesota sites. |
-| MDH Infectious Respiratory Illness: syndromic surveillance (CSV) | Planned | Weekly CSV downloads, statewide and by MDH region; hospital emergency department and inpatient visits |
-| MDH / University of Minnesota wastewater dashboard | Planned | Plant-level data (including the Metro Plant in Saint Paul) for COVID-19, influenza, and RSV; aggregate datasets downloadable from the dashboard |
-| MDH setting-specific outbreak data (schools, long-term care) | To verify | Check whether it is current and whether it can be broken out for the metro |
-| MDH foodborne / gastroenteritis outbreak statistics | To verify | Summaries are available by request, not as a live feed |
+| Source                                                           | Status      | Notes                                                                                                                                                           |
+| ---------------------------------------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CDC open data (data.cdc.gov) via Socrata API                     | In progress | National and state context; dataset(s) to be chosen per illness. Check whether CDC's National Wastewater Surveillance System data includes the Minnesota sites. |
+| MDH Infectious Respiratory Illness: syndromic surveillance (CSV) | Planned     | Weekly CSV downloads, statewide and by MDH region; hospital emergency department and inpatient visits                                                           |
+| MDH / University of Minnesota wastewater dashboard               | Planned     | Plant-level data (including the Metro Plant in Saint Paul) for COVID-19, influenza, and RSV; aggregate datasets downloadable from the dashboard                 |
+| MDH setting-specific outbreak data (schools, long-term care)     | To verify   | Check whether it is current and whether it can be broken out for the metro                                                                                      |
+| MDH foodborne / gastroenteritis outbreak statistics              | To verify   | Summaries are available by request, not as a live feed                                                                                                          |
 
 MDH sources are file downloads rather than an API, so their ingestion scripts download and load CSV files.
 
@@ -167,12 +168,12 @@ Record each dataset you use in `docs/data-sources.md` with its name, URL, update
 
 ## Team
 
-| Role | Responsibility |
-|---|---|
-| Front end design and data integration | Ingestion scripts, SQL tables, Power BI dashboard, page layout |
-| Research and content | Illness information, community action tips, sources |
-| Infrastructure | Linux environment, hosting, scheduling, monitoring |
-| Security | Credentials, access control, database protection, security review |
+| Role                                  | Responsibility                                                    |
+| ------------------------------------- | ----------------------------------------------------------------- |
+| Front end design and data integration | Ingestion scripts, SQL tables, Power BI dashboard, page layout    |
+| Research and content                  | Illness information, community action tips, sources               |
+| Infrastructure                        | Linux environment, hosting, scheduling, monitoring                |
+| Security                              | Credentials, access control, database protection, security review |
 
 ## Roadmap
 
